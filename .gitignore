@@ -7,6 +7,7 @@ build/
 .flutter-plugins
 .flutter-plugins-dependencies
 .melos_tool/
+**/flutter/ephemeral/
 
 # IDE
 .idea/
@@ -21,6 +22,11 @@ Thumbs.db
 *.anki2
 *.colpkg
 **/collection.anki2
+
+# Reliquary sidecar (local only)
+*.sqlite
+*.sqlite-*
+**/.local/
 
 # Local env
 .env

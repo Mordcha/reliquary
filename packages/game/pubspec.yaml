@@ -1,0 +1,10 @@
+name: reliquary_game
+description: Pure Dart combat rules for Reliquary — HP, combo, shards, wipe, lore-drop RNG.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ">=3.8.0 <4.0.0"
+
+dev_dependencies:
+  test: ^1.25.8

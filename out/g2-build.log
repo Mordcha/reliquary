@@ -1,0 +1,16 @@
+I'll start from the locked G2 brief and existing review-shell code so the Flutter layout, keyboard, and fake Anki bridge match what's already specified.Next I’ll read the game package, Anki bridge, visual tokens, and any G2 notes so the shell can reuse existing APIs instead of inventing new ones.Locked palette and sortie wireframe are in place. Next I’ll add the Anki review interface plus FakeAnkiBridge, then the Flutter HUD shell and keyboard wiring.I’m adding the review-bridge interface and FakeAnkiBridge first, then the Flutter shell that consumes them.Keyboard tests passed; the layout file failed to compile because `LogicalKeyboardKey` wasn’t imported. Fixing that next.G2 review shell is in. Desktop Anki stays blocked — nothing talks to live AnkiConnect.
+
+**Launch (fake queue, no Anki):**
+```sh
+cd apps/client && flutter run -d linux
+```
+
+**Tests:** `cd apps/client && flutter test` → **14 passed**. `packages/anki_bridge` **27** (5 new fake-bridge). `packages/game` **34** unchanged.
+
+The window follows the locked sortie layout: top HUD (HP / Shield / Combo / timer ring / Rank / Due), left knight stub, center sample-HTML card on card-paper, right rift-beast stub + chamber HP, bottom **Miss / Glance / Strike / Crit** → Again / Hard / Good / Easy.
+
+Keyboard: Space/Enter show answer, 1–4 rate, Esc pause (timer frozen, card hidden), Ctrl+Z undo. Combat goes through `SortieSession`; Anki calls go through `AnkiReviewBridge` / `FakeAnkiBridge`. `LiveAnkiReviewBridge` exists but is not constructed from `main()`. G1 smoke is untouched for deck `Reliquary::_smoke` when Desktop returns.
+
+Palette is vault-gold on charcoal from `06_generated_locked`. No Android, no live `gui*`, no character IP.
+
+Details: `out/g2-shell-summary.md`.

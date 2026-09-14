@@ -1,0 +1,17 @@
+I'll start by inspecting the repo layout, G1 notes, and `packages/anki_bridge` so the AnkiConnect client lands in the right place.I'll check existing package patterns and AnkiConnect's JSON-RPC shape so the client matches both.I have the protocol and package layout. Next I’ll implement the JSON-RPC client, mock-HTTP tests, smoke runner, and the G1 notes.I'll write the client, models, smoke runner, and tests as a single package drop so the public API stays `gui*` plus `version`.G1 is in `packages/anki_bridge` only (no HUD). SuperGrok.
+
+**Client** — `dart:io` `HttpClient` JSON-RPC to a configurable endpoint (default `http://127.0.0.1:8765`). Parses AnkiConnect `{result, error}`. Methods: `version`, `guiDeckReview(name)`, `guiCurrentCard`, `guiShowQuestion`, `guiShowAnswer`, `guiAnswerCard(ease)`, `guiUndo`, `guiStartCardTimer`. Good = 3. No `findNotes` / `cardsInfo` / deck listing.
+
+**Smoke** — `packages/anki_bridge/bin/smoke.dart`  
+Requires `ANKI_THROW_DECK`; optional `ANKI_CONNECT_URL`. Sequence: version → guiDeckReview → guiShowQuestion → guiCurrentCard → guiShowAnswer → guiAnswerCard(Good=3) → guiUndo. Missing deck → exit 2, no HTTP. Does not log card HTML.
+
+**CI** — `cd packages/anki_bridge && dart test` → **22 passed** (mock HTTP, no live Anki). `dart analyze` clean.
+
+**Docs** — throwaway-deck rule in `AGENTS.md`. How to run once Deck has a name/URL: `out/g1-smoke-notes.md`.
+
+Live smoke is blocked until Deck gives a throwaway deck name (and a non-default URL if needed):
+
+```sh
+cd packages/anki_bridge
+ANKI_THROW_DECK='…throwaway…' dart run bin/smoke.dart
+```

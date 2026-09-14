@@ -1,0 +1,1 @@
+I'll start from the locked brief and current repo layout so Slice 1 matches §5 without touching later gameplay slices.Repo already has lore data and a brief; next I’ll read those plus any existing scaffold so Slice 1 doesn’t rewrite gameplay.I’ll check Flutter/Dart on the VM and the rest of the lore drop table so the game package matches the locked rules.

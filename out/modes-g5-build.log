@@ -1,0 +1,18 @@
+I'll start by reading the project brief, AGENTS notes, and current Map/mode/review wiring so I can add Patrol/Siege/Deep Vault and G5 without touching the Face Meds HUD.I'll read the brief, existing mode/timer/session code, and the review/Map/settings path next so the wiring matches what's already locked.Next I’ll inspect the review shell, HUD, vault/settings, and existing tests so mode wiring and G5 land without changing Face Meds.I have the locked constraints: game package owns mode rules, Map becomes the picker, G5 stays off by default, and Face Meds HUD/oxblood/verbs stay untouched. Writing the rules and wiring next.Next I’ll extend the sortie session with siege boss HP, vault grading, and snapshot fields so undo still rolls combat back.Deep Vault should grade only when the rated count hits the selected length, not when a shorter chamber happens to empty.Map gets a real mode picker next, then the app will start sorties from that selection.Modes, G5, and Map are wired. Face Meds HUD (width, oxblood enemy HP, palette, verbs, card) was not touched. FakeAnki stays the default; no live scans, no Android.
+
+### Modes (`packages/game`)
+- **Patrol** — due queue, short chambers of 10, refill on clear.
+- **Siege** — boss HP = FakeAnki **cached overdue stub** (frozen at start). Good/Easy chip; Hard/Again do not. Existing enemy HP bar shows the boss numbers.
+- **Deep Vault** — 50 / 100 / 250 gauntlet. Grade **S–D** (S needs ≥90% and zero timeouts). A/S unlocks lore depth 3.
+
+### G5 hardcore
+Off by default in sidecar settings. Map toggle persists. Timeout auto-Again only **after** the answer is shown. Normal mode never auto-rates.
+
+### Map
+Esc → Map is a vault-gold/charcoal picker (not a stub). Pick mode + vault size, optional hardcore, **Begin**. Pause → Map still returns.
+
+### Tests
+- `dart test packages/game` — 51 passed
+- `flutter test apps/client` — **27** passed (≥21). HUD width + oxblood still green.
+
+Launch notes: `out/modes-g5-summary.md`.

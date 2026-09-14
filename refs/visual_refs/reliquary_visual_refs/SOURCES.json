@@ -1,0 +1,127 @@
+[
+  {
+    "file": "01_layout_hud/darkest_dungeon_combat_hud.jpg",
+    "note": "Combat HUD density: HP ticks, ability row, dark chrome. Steal structure not art style.",
+    "source_file": "qUf2q.jpg"
+  },
+  {
+    "file": "01_layout_hud/slay_the_spire_sortie_layout.jpg",
+    "note": "CLOSEST layout analog: player left, enemy right, action row bottom, resource HUD top. Card-in-center maps to Anki webview.",
+    "source_file": "kq0jc.jpg"
+  },
+  {
+    "file": "01_layout_hud/eso_archive_boss_bar.jpg",
+    "note": "Raid-style named boss bar + sparse HUD. Use for Siege mode, not daily Patrol clutter.",
+    "source_file": "bed2t.jpg"
+  },
+  {
+    "file": "02_outpost/darkest_dungeon_estate_hub.jpg",
+    "note": "Outpost hub: one establishing view + right-rail roster + bottom resource bar.",
+    "source_file": "5FO0M.jpg"
+  },
+  {
+    "file": "02_outpost/darkest_dungeon_map_expeditions.jpg",
+    "note": "Mode select / map: named regions, locks, reward pane. Patrol / Siege / Deep Vault picker.",
+    "source_file": "zNWYO.jpg"
+  },
+  {
+    "file": "02_outpost/darkest_dungeon_hamlet_mood.jpg",
+    "note": "Outpost mood: few warm windows on a cold silhouette. Do not copy buildings.",
+    "source_file": "Yw14P.jpg"
+  },
+  {
+    "file": "02_outpost/darkest_dungeon_hamlet_lit.jpg",
+    "note": "Same hub with readable lighting. Target warmth for Reliquary after upgrades.",
+    "source_file": "pNawg.jpg"
+  },
+  {
+    "file": "02_outpost/warframe_arsenal_inspect.jpg",
+    "note": "Sci-fi inspect pane: dark metal, gold type, full-figure left/center. Weapon / knight inspect.",
+    "source_file": "dP4xb.jpg"
+  },
+  {
+    "file": "02_outpost/warframe_star_chart.jpg",
+    "note": "Siege / sector map: nodes on a dark body. Quiet, not cartoon.",
+    "source_file": "tBeqF.jpg"
+  },
+  {
+    "file": "03_architecture/destiny_tower_interior.jpg",
+    "note": "Architecture north star: stone + metal + planet light. Outpost background, not UI chrome.",
+    "source_file": "GhInk.jpg"
+  },
+  {
+    "file": "03_architecture/vault_door_cave_terminal.jpg",
+    "note": "Vault door + dying terminal. Deep Vault loading / chamber transition.",
+    "source_file": "cV4NK.jpg"
+  },
+  {
+    "file": "03_architecture/gold_vault_aisle.jpg",
+    "note": "Accent lighting only. Too shiny for default UI \u2014 reserve for chest-open sting.",
+    "source_file": "WXAk1.jpg"
+  },
+  {
+    "file": "03_architecture/station_corridor_rings.jpg",
+    "note": "Orbital corridor rings. Reliquary circulation, chamber-to-chamber.",
+    "source_file": "WfLgy.jpg"
+  },
+  {
+    "file": "03_architecture/hollow_knight_quiet_throne.jpg",
+    "note": "Quiet monumental interior. Mood for pause / wipe, not cute.",
+    "source_file": "szwPM.jpg"
+  },
+  {
+    "file": "04_archive_lore/bestiary_fox_manuscript.jpg",
+    "note": "Archive page structure: framed creature + caption. Bestiary slips.",
+    "source_file": "31G3z.jpg"
+  },
+  {
+    "file": "04_archive_lore/bestiary_gold_ground.jpg",
+    "note": "Gold-ground illumination. Use as Archive header texture, low opacity.",
+    "source_file": "KjlK3.jpg"
+  },
+  {
+    "file": "04_archive_lore/bestiary_spread_named_beasts.jpg",
+    "note": "Named-beast spread. Catalog stamp + creature, not a Pok\u00e9dex grid.",
+    "source_file": "YNo8S.jpg"
+  },
+  {
+    "file": "04_archive_lore/wax_seal_on_parchment.jpg",
+    "note": "Physical seal + stacked paper. Lore toast / Archive entry chrome.",
+    "source_file": "0vylP.jpg"
+  },
+  {
+    "file": "04_archive_lore/gold_wax_seal_isolated.jpg",
+    "note": "Seal icon. Recreate originally; do not trace watermarked stock.",
+    "source_file": "vLgTN.jpg"
+  },
+  {
+    "file": "05_combat_widgets/boss_hp_bar_kit.jpg",
+    "note": "Boss bar kit. Use the segmented one for Siege phases.",
+    "source_file": "vezoG.jpg"
+  },
+  {
+    "file": "05_combat_widgets/hp_bar_variants.jpg",
+    "note": "Bar treatments. Prefer segmented gold/oxblood, drop the purple cartoon bats.",
+    "source_file": "llS1i.jpg"
+  },
+  {
+    "file": "05_combat_widgets/timer_ring_simple.jpg",
+    "note": "Timer ring shape: thin gold circle, four ticks. Best countdown analog.",
+    "source_file": "PFFFT.jpg"
+  },
+  {
+    "file": "05_combat_widgets/portrait_rings_avoid_most.jpg",
+    "note": "NEGATIVE REF: too toy-like. Only the plain circle is usable.",
+    "source_file": "HbKUn.jpg"
+  },
+  {
+    "file": "00_palette/found_gold_navy_strip.jpg",
+    "note": "Found gold/navy strip. Close but too warm-brown; locked palette overrides.",
+    "source_file": "MqKai.jpg"
+  },
+  {
+    "file": "05_combat_widgets/ornate_panels_too_busy.jpg",
+    "note": "NEGATIVE REF: watermarked ornate panels. Do not build buttons this heavy.",
+    "source_file": "j7kHk.jpg"
+  }
+]

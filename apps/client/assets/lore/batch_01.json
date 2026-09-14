@@ -1,0 +1,510 @@
+{
+  "batch": 1,
+  "planned_total": 500,
+  "drop_table": {
+    "roll_on": "chamber_clear_or_chest",
+    "never_on": [
+      "again",
+      "mid_question",
+      "pause"
+    ],
+    "session_cap_default": 1,
+    "session_cap_if_combo_30": 2,
+    "base_p": 0.035,
+    "p_ceiling": 0.25,
+    "pity_add": 0.02,
+    "combo_mult": [
+      {
+        "min": 0,
+        "max": 9,
+        "mult": 1.0
+      },
+      {
+        "min": 10,
+        "max": 19,
+        "mult": 1.75
+      },
+      {
+        "min": 20,
+        "max": 29,
+        "mult": 2.5
+      },
+      {
+        "min": 30,
+        "max": 49,
+        "mult": 3.5
+      },
+      {
+        "min": 50,
+        "max": 9999,
+        "mult": 5.0
+      }
+    ],
+    "depth_unlocks": {
+      "1": {
+        "ids": "001-020",
+        "when": "first_sortie"
+      },
+      "2": {
+        "ids": "021-035",
+        "when": "200_successful_ratings_or_first_siege_chip"
+      },
+      "3": {
+        "ids": "036-050",
+        "when": "1000_successful_ratings_or_first_deep_vault_A_or_S"
+      }
+    }
+  },
+  "entries": [
+    {
+      "id": "001",
+      "cat": "RELIQUARY//A//001 of ??",
+      "type": "seal",
+      "title": "First Seal, Still Warm",
+      "depth": 1,
+      "body": "The wax is empire-gold and has never fully cooled. Around the rim, a prayer filed as a regulation: *What is due must be met. What is met may sleep.* Under the wax, a second impression — smaller, older, not imperial. It looks like a tooth.",
+      "aftertaste": "Someone sealed this from the inside."
+    },
+    {
+      "id": "002",
+      "cat": "BESTIARY//UNBOUND//014",
+      "type": "bestiary",
+      "title": "Palimpsest Moth",
+      "depth": 1,
+      "body": "Wings written over wings. Each layer is a name that almost fits the thing you just reviewed. If you hold still, it lands on the card and tries to feed on the blank. Knights who let it finish report the answer arriving a day late and in the wrong mouth. Do not file under “harmless.” Harmless is how it starts.",
+      "aftertaste": "It prefers cards you were sure you knew."
+    },
+    {
+      "id": "003",
+      "cat": "CODEX//FRACTURE//00:00",
+      "type": "scroll",
+      "title": "Hour Zero (partial)",
+      "depth": 1,
+      "body": "*…and at Hour Zero the clocks agreed, which was the first sign they had failed. Three ministries published three last times. None of them were wrong. The Catalog simply ran out of present tense.* The rest of the scroll is cleanly cut. The cut is dated a century after the empire ended.",
+      "aftertaste": "The dating hand used Reliquary ink."
+    },
+    {
+      "id": "004",
+      "cat": "FIELD//KNIGHT-ERRANT//K-7",
+      "type": "field_note",
+      "title": "K-7, Chamber Notes",
+      "depth": 1,
+      "body": "“Cleared eight rooms before the hound noticed I was counting. Stopped counting. The hound left. I do not know which of those facts caused the other. Request: remove numbers from the HUD. Request will be denied. I am writing it anyway.”",
+      "aftertaste": "K-7’s later notes are missing. K-7 is not listed as fallen."
+    },
+    {
+      "id": "005",
+      "cat": "BESTIARY//QUEUE//002",
+      "type": "bestiary",
+      "title": "Interval Hound",
+      "depth": 1,
+      "body": "A lean animal made of waiting. It does not run at you. It sits where the next review will be and becomes heavier the longer you delay. Knights who skip a day swear it gained a head. Knights who skip a week swear it learned their schedule. Official doctrine: coincidence. Unofficial doctrine: feed it on time.",
+      "aftertaste": "Siege bosses may be many hounds standing in one coat."
+    },
+    {
+      "id": "006",
+      "cat": "EDICT//LAST-CATALOGUER",
+      "type": "scroll",
+      "title": "Edict Without a Number",
+      "depth": 1,
+      "body": "By authority I no longer possess: stop adding worlds to the Catalog. The Catalog is not hungry because we starved it. It is hungry because we taught it that a name is a kind of food. If you are reading this in orbit, you are already in breach. Continue. Breach is the only remaining civic duty.",
+      "aftertaste": "Signed with a title, not a name."
+    },
+    {
+      "id": "007",
+      "cat": "BESTIARY//CLOZE//009",
+      "type": "bestiary",
+      "title": "Cloze Serpent",
+      "depth": 1,
+      "body": "A long blank that moves. It swallows a single word and coils around the sentence so the rest still reads. Victims speak fluently and cannot produce the missing token even when shown it. Recommended strike: name the word aloud before the coil tightens. Recommended mercy: there isn’t one.",
+      "aftertaste": "Typed answers hurt it more than guesses."
+    },
+    {
+      "id": "008",
+      "cat": "RELIQUARY//WHY-ORBIT",
+      "type": "schematic",
+      "title": "Why We Do Not Land",
+      "depth": 1,
+      "body": "A cross-section of the Reliquary. Vaults arranged like teeth around a hollow. Notes in two hands. Hand A: *Gravity well would wake the lower stacks.* Hand B: *There is no lower stack. There is a throat.* Hand A, later, smaller: *Do not let Hand B file this.*",
+      "aftertaste": "The schematic’s “hollow” matches no known architecture."
+    },
+    {
+      "id": "009",
+      "cat": "BESTIARY//EASE//003",
+      "type": "bestiary",
+      "title": "Ease Wraith",
+      "depth": 1,
+      "body": "Appears only after a streak. Thin, pleased, almost polite. It congratulates you in your own cadence. If you accept the congratulations as proof you are finished, it takes a day from a card at random and leaves a sweetness in the mouth. Archive recommendation: be kind to yourself elsewhere. Not here.",
+      "aftertaste": "Easy is a weapon. It is also bait."
+    },
+    {
+      "id": "010",
+      "cat": "TRANSMISSION//UNADDRESSED",
+      "type": "transmission",
+      "title": "Intercept, No Origin",
+      "depth": 1,
+      "body": "“If you can hear the Reliquary hum, you are inside the hymn. Do not look for the choir. The choir is the schedule. We tried to stop singing. The due dates continued without us and that was worse.” Static. Then, very clearly, a button click. Four of them.",
+      "aftertaste": "The click pattern is Again-Hard-Good-Easy."
+    },
+    {
+      "id": "011",
+      "cat": "BESTIARY//LEECH//001",
+      "type": "bestiary",
+      "title": "Leech-Crown",
+      "depth": 1,
+      "body": "Not a parasite on you. A parasite on a memory that has failed too often. It grows a circlet of wet script and declares the card royal, which means it will return sooner and hungrier. Killing the crown does not kill the habit. Knights mark these and keep moving. The Catalog loves a monarch.",
+      "aftertaste": "Anki already knows this creature. The game only names it."
+    },
+    {
+      "id": "012",
+      "cat": "CODEX//HOLLOW",
+      "type": "scroll",
+      "title": "The Hollow Catalog, Leaf 3",
+      "depth": 1,
+      "body": "The Catalog was never a library. It was a census of what the empire refused to forget, including enemies, debts, and the dead who still voted. Leaf 3 lists a column titled *Still Accounted For* and a column titled *Accounted For Anyway.* The second column is longer. Your name is not in this leaf. The leaf is torn at a row that would have been close.",
+      "aftertaste": "Being unlisted is not safety."
+    },
+    {
+      "id": "013",
+      "cat": "FIELD//UNRANKED",
+      "type": "field_note",
+      "title": "On Counting Chambers",
+      "depth": 1,
+      "body": "“The eighth room was the first room again with better manners. I mapped it. The map folded into an animal and left. I am done mapping. If the Reliquary wants geometry it can provide its own.” Blot. “Addendum: it did.”",
+      "aftertaste": "Chamber index may be ceremonial."
+    },
+    {
+      "id": "014",
+      "cat": "BESTIARY//BURY//006",
+      "type": "bestiary",
+      "title": "Buried Sibling",
+      "depth": 1,
+      "body": "Cards born together refuse to die separately. When one is struck down, the other waits under the floor and learns from the blow. You will meet it later wearing the first one’s face slightly wrong. Doctrine says bury it on purpose. Doctrine does not say what it dreams about in the dark.",
+      "aftertaste": "Do not tell the user to bury cards. This is flavor."
+    },
+    {
+      "id": "015",
+      "cat": "OATH//KNIGHTS//I",
+      "type": "scroll",
+      "title": "First Oath (abridged)",
+      "depth": 1,
+      "body": "I will not let a name starve. I will not feed a name my fear and call that study. I will answer as if the vault can hear me, because it can. I will leave when the due is done, even if the Reliquary offers one more room. I will not become a Catalog.",
+      "aftertaste": "The last sentence is a later addition, different ink."
+    },
+    {
+      "id": "016",
+      "cat": "BESTIARY//DUE//011",
+      "type": "bestiary",
+      "title": "Due-Date Ifrit",
+      "depth": 1,
+      "body": "A fire that is late. It does not burn the card. It burns the day around the card until the only cool place left is the reviewer. People who live there forget they had other rooms. The ifrit is patient. It has as many days as you do.",
+      "aftertaste": "Siege mode is this thing given a throne."
+    },
+    {
+      "id": "017",
+      "cat": "EPITAPH//STACK-19",
+      "type": "epitaph",
+      "title": "Plaque, Stack 19",
+      "depth": 1,
+      "body": "HERE SLEPT A KNIGHT WHO FINISHED THE DAY.  \nThe second line has been scraped out. The third line is still legible if you already know it: AND THEN OPENED ANKI AGAIN.",
+      "aftertaste": "The scraper used a Reliquary tool."
+    },
+    {
+      "id": "018",
+      "cat": "BESTIARY//NEW//000",
+      "type": "bestiary",
+      "title": "Hatchling, Unfiled",
+      "depth": 1,
+      "body": "New memories arrive soft, almost kind. They have too many edges. If you refuse them they do not leave; they sit in the intake and practice having bones. Official name pending. Unofficial name: tomorrow’s overdue. Handle while small.",
+      "aftertaste": "New-card limits exist for a reason. Lore only."
+    },
+    {
+      "id": "019",
+      "cat": "CODEX//PARASITE",
+      "type": "scroll",
+      "title": "On Mnemonic Parasites",
+      "depth": 1,
+      "body": "A parasite is a fact that has learned to survive without a mind. It crawls into the nearest schedule and calls itself important. The empire’s error was teaching facts to persist. Our work is not killing them. Our work is giving them a lawful host for one interval and no more. If that sounds like kindness, you have not met a starved one.",
+      "aftertaste": "Review is quarantine."
+    },
+    {
+      "id": "020",
+      "cat": "TRANSMISSION//RELIQUARY-SELF",
+      "type": "transmission",
+      "title": "The House Speaks (disputed)",
+      "depth": 1,
+      "body": "A vibration in the bulkhead, transcribed by Knight-Scribe Mire: *I am not a station. I am a mouth that learned furniture. Keep feeding me closed rooms. If you stop, I will open you.* Engineering filed this as “thermal expansion.” Mire filed Engineering as “optimistic.”",
+      "aftertaste": "Depth 3 entries assume Mire was right."
+    },
+    {
+      "id": "021",
+      "cat": "BESTIARY//SUSPEND//008",
+      "type": "bestiary",
+      "title": "Suspended Choir",
+      "depth": 2,
+      "body": "Voices held on a shelf until a person is ready. They practice harmony without lyrics. When released they remember every hour they were muted and spend it in one sitting. Do not confuse mercy with deletion. The choir is still counting.",
+      "aftertaste": "Suspended cards are not dead. The setting agrees."
+    },
+    {
+      "id": "022",
+      "cat": "FIELD//MIRE",
+      "type": "field_note",
+      "title": "Mire, Unsent",
+      "depth": 2,
+      "body": "“I have started answering cards as if someone beloved will be harmed if I am sloppy. This is theologically sloppy and tactically effective. If the Reliquary is a mouth, then precision is manners. If it is not a mouth, then I have invented a god to make myself sit down. Either way I am sitting down. Do not promote this note.”",
+      "aftertaste": "Promoted by whoever boxed this batch."
+    },
+    {
+      "id": "023",
+      "cat": "BESTIARY//LAPSE",
+      "type": "bestiary",
+      "title": "Lapse Hydra",
+      "depth": 2,
+      "body": "Cut off a failure and two shorter failures attend the funeral. It is not cruelty. It is arithmetic wearing a neck. The only recorded kill is a knight who answered the original fact once, cleanly, and then left the Reliquary for a week. The hydra starved in the doorway and looked embarrassed.",
+      "aftertaste": "Leaving is part of the weapon."
+    },
+    {
+      "id": "024",
+      "cat": "CODEX//FORGETTING-WAR",
+      "type": "scroll",
+      "title": "Minutes from the Forgetting War",
+      "depth": 2,
+      "body": "Side A tried to remember everything. Side B tried to forget on purpose. Both built engines. Side A’s engine is the Reliquary. Side B’s engine has no surviving name, only a symptom: rooms that feel finished when they are not. We occupy Side A’s wreck and hunt Side B’s weather. Do not pick a favorite. Favorites become ministries.",
+      "aftertaste": "Hardcore mode is Side A etiquette."
+    },
+    {
+      "id": "025",
+      "cat": "SCHEMATIC//THREE-CLOCKS",
+      "type": "schematic",
+      "title": "The Three Clocks",
+      "depth": 2,
+      "body": "Clock One: the heart. Clock Two: the due. Clock Three: unlabeled, running backward through the vault spine. A note stapled on: *If Clock Three ever agrees with Clock Two, seal the stack and notify no one.* The staple is newer than the empire.",
+      "aftertaste": "Timer HUD is Clock Two. Do not depict Clock Three yet."
+    },
+    {
+      "id": "026",
+      "cat": "BESTIARY//TAG",
+      "type": "bestiary",
+      "title": "Tag-Swarm",
+      "depth": 2,
+      "body": "Tiny classifiers. Harmless alone. In weather they become a sentence that attaches to you: *this person is the sort who…* Knights have walked out of a swarm wearing a category they did not earn. Brush them off after every sortie. Categories are how the Catalog hunts.",
+      "aftertaste": "Hierarchical tags are funny only to the user."
+    },
+    {
+      "id": "027",
+      "cat": "SEAL//VAULT-WING-C",
+      "type": "seal",
+      "title": "Wing C, Restricted",
+      "depth": 2,
+      "body": "Permission wax. The permission is for “those who have kept a streak without becoming cruel.” The clerk who wrote the gloss added: *cruelty includes answering without looking.* The seal has been broken and resealed so often the wax is a geology.",
+      "aftertaste": "Combo 30 is an in-world credential."
+    },
+    {
+      "id": "028",
+      "cat": "BESTIARY//OCCLUSION",
+      "type": "bestiary",
+      "title": "Occlusion Scarab",
+      "depth": 2,
+      "body": "It hides part of a picture and charges rent on the hidden piece. Pay in attention. If you guess the shape from the hole, the scarab lays eggs in the guess. Those eggs hatch as confidence. Confidence is not knowledge. Burn the eggs. Look again.",
+      "aftertaste": "Image-occlusion users will feel seen. Good."
+    },
+    {
+      "id": "029",
+      "cat": "TRANSMISSION//CENSUS",
+      "type": "transmission",
+      "title": "Census Fragment 9/9/??",
+      "depth": 2,
+      "body": "Worlds accounted: [STATIC]. Worlds unaccounted: increasing. Archivists remaining: insufficient for the unaccounted column. Recommendation: recruit from the unaccounted. Dissent: that is how we got the parasites. Vote: [BOTH BOXES MARKED].",
+      "aftertaste": "The user is, in some readings, recruit and parasite."
+    },
+    {
+      "id": "030",
+      "cat": "CODEX//WE-DID-NOT-BUILD",
+      "type": "scroll",
+      "title": "We Did Not Build the Cards",
+      "depth": 2,
+      "body": "Popular history says Knights invented the vault-card to save civilization. Older history says the cards were already here, stacked in a dark that had no Reliquary yet, waiting for a species arrogant enough to write on them. Oldest history is one sentence, scratched under a shelf: *They are eggs.*",
+      "aftertaste": "Do not confirm this in later batches. Complicate it."
+    },
+    {
+      "id": "031",
+      "cat": "BESTIARY//AUDIO",
+      "type": "bestiary",
+      "title": "Audio Phantom",
+      "depth": 2,
+      "body": "A sound that arrives before its source. On cards with voices it is almost honest. On silent cards it is a rumor of a voice you loved. If you chase it, you rate the rumor. If you wait, the true audio — if any — feels smaller. The phantom is not a liar. It is early. Early is a kind of theft.",
+      "aftertaste": "Autoplay is a ritual. Keep it Anki’s."
+    },
+    {
+      "id": "032",
+      "cat": "FIELD//ANONYMOUS",
+      "type": "field_note",
+      "title": "I Think the Enemy Is a Filing Error",
+      "depth": 2,
+      "body": "“Struck what the HUD called a beast. It popped like a mislabeled crate. Inside: a perfectly ordinary fact I had resented for months. I apologized. The Reliquary dimmed, which I choose to read as awkwardness. Will not apologize again. Once is theology. Twice is a habit the Catalog can tax.”",
+      "aftertaste": "Some “kills” are reclassifications."
+    },
+    {
+      "id": "033",
+      "cat": "BESTIARY//MATURE",
+      "type": "bestiary",
+      "title": "Mature Colossus",
+      "depth": 2,
+      "body": "A memory that has survived winters. Slow, heavy, almost kind. It will not chase. If you strike it carelessly it does not die; it looks disappointed and comes back in a season wearing more armor. Treat it as an elder. Elders remember who was rude.",
+      "aftertaste": "Long-interval cards deserve ceremony, not haste — except the timer still exists."
+    },
+    {
+      "id": "034",
+      "cat": "EPITAPH//MIRE?",
+      "type": "epitaph",
+      "title": "Unmarked Niche",
+      "depth": 2,
+      "body": "No name. Fresh scratches from the inside. A slot for a candle that has never been lit. Under the lip, in Mire’s hand or a good forgery: *If this is mine, I got out. If this is mine and I did not, ignore the first sentence.*",
+      "aftertaste": "Batch 02 should not resolve Mire."
+    },
+    {
+      "id": "035",
+      "cat": "SCHEMATIC//WEAPON-ARCHIVE",
+      "type": "schematic",
+      "title": "How an Archive Aims",
+      "depth": 2,
+      "body": "Dotted lines from vaults to a focus at the Reliquary’s prow. The focus is labeled *Attention.* A revision clouds it out and writes *Consent.* A third revision restores *Attention* and adds, very small, *for now.* The prow points at no planet on any surviving chart.",
+      "aftertaste": "The user’s focus is the gun."
+    },
+    {
+      "id": "036",
+      "cat": "BESTIARY//FORECAST",
+      "type": "bestiary",
+      "title": "The Forecast Saint",
+      "depth": 3,
+      "body": "A tall quiet figure that arrives before you do and has already arranged the rooms. It is usually right. When it is wrong it becomes violently modest and rearranges your future until it was right all along. Do not worship the Saint. Worship makes it precise, and precision without mercy is Side A’s old mistake.",
+      "aftertaste": "A ghost of scheduling. Never name FSRS in-world."
+    },
+    {
+      "id": "037",
+      "cat": "CODEX//NAME-EATER",
+      "type": "scroll",
+      "title": "Name-Eater Doctrine",
+      "depth": 3,
+      "body": "There is a hunger that does not want facts. It wants the handle by which a fact is held. Once the handle is gone, the fact continues in the world, ownerless, and will attach to whoever speaks next. The Knights’ secret work is not review. It is keeping handles attached to the right hands, including your own. If you feel anonymous after a long session, eat, say your name, touch something that is not a card.",
+      "aftertaste": "Session limits as liturgy."
+    },
+    {
+      "id": "038",
+      "cat": "TRANSMISSION//CLOCK-THREE",
+      "type": "transmission",
+      "title": "Clock Three, Audible",
+      "depth": 3,
+      "body": "A recording of a tick that arrives before the tock of Clock Two. Listeners report remembering the next card’s answer and then losing the question. Engineering: skip. Mire: *That is not a skip. That is a theft from a future self who still needed the work.* The file ends with someone whispering “again” as if it were a kindness.",
+      "aftertaste": "Hardcore auto-Again is this whisper made policy."
+    },
+    {
+      "id": "039",
+      "cat": "BESTIARY//STREAK",
+      "type": "bestiary",
+      "title": "The Ribbon",
+      "depth": 3,
+      "body": "Not a beast. A privilege that learns your gait. At ten it is a thread. At twenty it is a sash. At thirty it starts opening drawers you did not earn with understanding. The Ribbon wants you beautiful and fast. Beautiful and fast is how Ease Wraiths hunt in pairs. Break it on purpose sometimes. The Reliquary respects a broken ribbon more than a perfect one. This is not official.",
+      "aftertaste": "Justifies why 30+ raises drop chance and also danger later."
+    },
+    {
+      "id": "040",
+      "cat": "FIELD//HAND-B",
+      "type": "field_note",
+      "title": "Hand B, Recovered",
+      "depth": 3,
+      "body": "“Hand A thinks the hollow is a throat. Hand A is sentimental. The hollow is a socket. Something older than the empire is meant to plug in. We have been polishing the socket and calling it virtue. If you find a plug, do not insert it because it fits. Fitting is the oldest lure.” The page is burned in a circle the size of a seal.",
+      "aftertaste": "Outpost upgrades polish the socket. Keep that ironic and quiet."
+    },
+    {
+      "id": "041",
+      "cat": "SEAL//GOLD-TOOTH",
+      "type": "seal",
+      "title": "The Other Impression",
+      "depth": 3,
+      "body": "A cast of the tooth-mark from First Seal. Not human. Not beast. The dental pattern repeats in powers of two. A cataloguer wrote *mnemonic* in the margin and then crossed it out so hard the page tore. Under the tear: *or the thing memories have instead of a mouth.*",
+      "aftertaste": "Ties 001 to 020 to 040 without explaining."
+    },
+    {
+      "id": "042",
+      "cat": "CODEX//ORBITAL-WILL",
+      "type": "scroll",
+      "title": "Last Will of an Orbit",
+      "depth": 3,
+      "body": "To whoever keeps the Reliquary from falling: you are not the heir. You are the executor. The heir is the set of names still willing to be said correctly. When that set is empty the station may land. I have seen the surface in dreams. It is a library with the roof torn off and the sky filing itself. Do not rush the landing.",
+      "aftertaste": "“Caught up on reviews” as almost-landing."
+    },
+    {
+      "id": "043",
+      "cat": "BESTIARY//BACKLOG",
+      "type": "bestiary",
+      "title": "The Siege That Learned a Face",
+      "depth": 3,
+      "body": "Overdue is not a pile. It is a single animal that got large enough to cast a weather. Inside it you can still see the small beasts it ate — moths, hounds, serpents — walking around like furniture. If you cut it down honestly it does not scream. It gets quieter, which is worse, because you can hear which rooms were houses.",
+      "aftertaste": "Siege boss description. Use this for the overdue HP bar flavor."
+    },
+    {
+      "id": "044",
+      "cat": "EPITAPH//UNACCOUNTED",
+      "type": "epitaph",
+      "title": "For the Column That Grew",
+      "depth": 3,
+      "body": "THIS MARKS NO BODY.  \nIT MARKS A SPREADSHEET THAT BECAME A GRAVE.  \nIF YOU ARE READING IT YOU ARE TRYING NOT TO BE A ROW.  \nGOOD. KEEP YOUR HANDLES.",
+      "aftertaste": "Direct address is rare. Keep it rare."
+    },
+    {
+      "id": "045",
+      "cat": "TRANSMISSION//CHOIR-LEAK",
+      "type": "transmission",
+      "title": "Suspended Choir, One Measure",
+      "depth": 3,
+      "body": "A staff of silence with four notes written in rest symbols. Played anyway by a knight who should not have. They reported hearing their own future ratings in order: Good, Good, Again, Good. The Again had not happened yet. It did, two days later, on a card they loved. Recommendation: do not score the future. The future scores back.",
+      "aftertaste": "Foresight is a monster."
+    },
+    {
+      "id": "046",
+      "cat": "SCHEMATIC//EGG-STACK",
+      "type": "schematic",
+      "title": "Shelf, or Clutch",
+      "depth": 3,
+      "body": "A drawing of ordinary card-shelves. Measured intervals annotated as *incubation.* A later hand draws a crack in one card and labels it *graduation.* A third hand writes across both: *STOP HELPING.* The crack in the drawing has grown since the page was filed. Pages do not do that. File it anyway.",
+      "aftertaste": "Visual motif for Deep Vault."
+    },
+    {
+      "id": "047",
+      "cat": "FIELD//USER-SHAPED",
+      "type": "field_note",
+      "title": "Note Found in Your Incoming Tray",
+      "depth": 3,
+      "body": "“I have been writing these so that a future knight would feel less alone in the work. If that knight is you, I have no advice that is not a due date. I have a superstition: when the Ribbon gets long, close the Reliquary and touch water. If I am a fiction the Reliquary grew to keep you kind, then the superstition still works. Kindness is a handle. Hold it.”  \nNo signature. The handwriting is almost yours.",
+      "aftertaste": "Closest the batch comes to breaking the fourth wall. Do not do this often."
+    },
+    {
+      "id": "048",
+      "cat": "BESTIARY//CURIOSITY",
+      "type": "bestiary",
+      "title": "The Open Drawer",
+      "depth": 3,
+      "body": "A creature that is also a behavior. It looks like a drawer the Reliquary forgot to shut. Inside: the next fragment. If you only study to open drawers you will breed this thing until the vault is nothing but handles without tools. Feed it rarely. That is why the drops are scarce. That is why a long Ribbon makes it generous. Generosity is how it reproduces.",
+      "aftertaste": "Meta-justification for drop rates, in-world."
+    },
+    {
+      "id": "049",
+      "cat": "CODEX//??",
+      "type": "scroll",
+      "title": "Leaf That Refuses a Number",
+      "depth": 3,
+      "body": "Cataloguing this leaf causes the ink to migrate to the edges. What remains in the center is a pale rectangle the size of a card. If you stare, you will try to review it. There is no answer. The Reliquary will offer buttons anyway. Decline. Some blanks are not clozes. Some blanks are the world asking whether you can stop.",
+      "aftertaste": "Pause key as lore."
+    },
+    {
+      "id": "050",
+      "cat": "SEAL//BATCH-END",
+      "type": "seal",
+      "title": "Wax Still Soft",
+      "depth": 3,
+      "body": "End of issued fragments for this crate. The crate lists capacity: **500.** The other 450 are described only as *not yet willing.* A clerk’s addendum: *Willingness increases when the executor keeps streak and mercy in the same hand.* Under the wax, the tooth-mark again, deeper. Under the tooth-mark, a second catalog number that does not belong to this Reliquary.",
+      "aftertaste": "Promise of later batches without spoiling them."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+I'll start from the Reliquary G3 brief and the current vault layout so sidecar save, Outpost, and Archive land on the existing gold/charcoal look rather than a redesign.The brief is locked. Next I’ll inspect save, lore-drop, and the client shell so G3 can extend the existing vault look instead of inventing a new one.I have the locked outpost wireframe and palette. Next I’ll check sqlite3 on this SDK, then implement the sidecar and screens against those tokens.I have the locked outpost layout and system SQLite. Next I’ll implement the sidecar package, lore-drop persistence, and the Outpost/Archive screens.Game tests are green. Sidecar load is looking for `libsqlite3.so`; I’ll point it at the system `libsqlite3.so.0` the VM already has.G3 is in: sidecar SQLite, Outpost spend, and Archive, still on FakeAnki and the locked vault-gold/charcoal look.
+
+**Launch (no live Anki)**
+
+```sh
+cd apps/client
+flutter run -d linux
+```
+
+Default path is still `FakeAnkiBridge.sample()` (`Reliquary::_smoke`). It does not call AnkiConnect. Esc pause opens **Outpost / Archive / Map**. First run seeds lore **001–002**.
+
+Sidecar: `~/.local/share/reliquary/reliquary.sqlite` (override with `RELIQUARY_SAVE`).
+
+**What shipped**
+
+| Piece | Behavior |
+|---|---|
+| `packages/save` | `sqlite3` sidecar — shards, HP/session fields, `discovered_lore(id, ts, source_run, streak_at_drop)`, settings stubs |
+| Outpost | Spend shards on cosmetic placeholders + one tree: Chronometer **+2s** (25) → Daily shield (50). No gacha |
+| Archive | List + detail from `data/lore/batch_01.json` (title, type, body, discovered-at). Unlocked IDs only; prose untouched |
+| Lore hooks | Chamber-clear drop writes sidecar; undo revokes the row and refunds shards |
+
+**Tests (all green, no live Anki, no Android)**
+
+- `packages/save` `dart test` — **7 passed** (temp-DB round-trip)
+- `packages/game` `dart test` — **36 passed**
+- `apps/client` `flutter test` — **19 passed** (was 14)
+- `packages/anki_bridge` — **27 passed** (unchanged)
+
+Launch notes: `out/g3-summary.md`. Face can CRITIQUE later; the palette and outpost wireframe from `06_generated_locked` were kept, not redesigned.

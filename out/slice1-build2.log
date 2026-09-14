@@ -1,0 +1,24 @@
+I'll start from the Reliquary brief and the current repo so Slice 1 can be finished, not just inspected.The repo already has lore data and prior slice logs; next I’ll inspect what’s scaffolded versus still missing.Flutter isn’t on the VM yet; I’ll install stable while scaffolding the game package and docs.Installing Flutter stable and Linux desktop deps now, then I’ll write the packages and docs while that runs.Download and apt are still running; I’ll write the game package and locked docs in parallel.Flutter 3.47.4 is in place. Next I’ll put `flutter`/`dart` on PATH, enable Linux desktop, scaffold the client, and run tests.Slice 1 is in the repo. SuperGrok meter. README still has `grok 1.0.30 (04b7ffed98c6) [stable]`.
+
+**Toolchain (Linux VM)**
+- Flutter **3.47.4** stable · Dart **3.13.3** — `flutter --version` and `dart --version` both work
+- Linux desktop **enabled**; no Android SDK / no `apps/client/android/`
+
+**Tests**
+- `packages/game`: `dart test` → **34 passed** (HP, combo, shards Again0/Hard1/Good2/Easy3 × combo × accuracyWeight floored at 0.5, wipe at HP 0, hardcore auto-Again only after answer shown, lore-drop RNG hooks)
+- `apps/client`: `flutter test` → **1 passed**
+- `dart analyze` / `flutter analyze`: clean
+
+**Written**
+| Path | State |
+|---|---|
+| `packages/game/` | Pure Dart rules + tests |
+| `packages/anki_bridge/` | Stub |
+| `packages/save/` | Stub |
+| `apps/client/` | Flutter Linux skeleton (no HUD) |
+| `AGENTS.md` | Locked decisions |
+| `docs/ARCHITECTURE.md` | Short map |
+| `docs/ANDROID_FUTURE.md` | Spec only |
+| `out/slice1-summary.md` | Versions + results |
+
+**Not this slice (as required):** AnkiConnect smoke, HUD, outpost, mode wiring beyond enums.

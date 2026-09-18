@@ -277,6 +277,56 @@ void main() {
     expect(c.bridge, isNot(isA<LiveAnkiReviewBridge>()));
   });
 
+  test('failed enter is Study Now HUD and guiDeckReview once', () async {
+    final bridge = _EnterGateBridge();
+    final c = ReviewController(bridge: bridge);
+    await c.start();
+    expect(c.started, isFalse);
+    expect(c.hasCard, isFalse);
+    expect(c.displayedHtml, isEmpty);
+    expect(c.status, 'Review not active — Study Now on Reliquary::_smoke');
+    expect(c.status, ReviewController.statusStudyNow());
+    expect(bridge.guiDeckReviewCalls, 1);
+    expect(bridge.actions.where((a) => a == 'guiDeckReview'), hasLength(1));
+  });
+
+  test('Space after fail attaches without a second guiDeckReview', () async {
+    final bridge = _EnterGateBridge();
+    final c = ReviewController(bridge: bridge);
+    await c.start();
+    expect(bridge.guiDeckReviewCalls, 1);
+    expect(c.status, ReviewController.statusStudyNow());
+
+    bridge.reviewing = true;
+    await c.onSpaceOrEnter();
+    expect(bridge.guiDeckReviewCalls, 1, reason: 'attach skips guiDeckReview');
+    expect(bridge.actions.where((a) => a == 'guiDeckReview'), hasLength(1));
+    expect(c.started, isTrue);
+    expect(c.hasCard, isTrue);
+    expect(c.card!.cardId, 9001);
+    expect(c.status, isNull);
+  });
+
+  test('Space while still not reviewing allows one more enter only', () async {
+    final bridge = _EnterGateBridge();
+    final c = ReviewController(bridge: bridge);
+    await c.start();
+    expect(bridge.guiDeckReviewCalls, 1);
+
+    await c.onSpaceOrEnter();
+    expect(bridge.guiDeckReviewCalls, 2);
+    expect(c.status, ReviewController.statusStudyNow());
+    expect(c.hasCard, isFalse);
+
+    await c.onSpaceOrEnter();
+    expect(bridge.guiDeckReviewCalls, 3);
+    expect(
+      bridge.actions.where((a) => a == 'guiDeckReview'),
+      hasLength(3),
+      reason: 'one guiDeckReview per enter, never a loop inside one enter',
+    );
+  });
+
   test(
     'lore drop writes discovered_lore; undo revokes and refunds shards',
     () async {
@@ -312,4 +362,96 @@ void main() {
       await store.close();
     },
   );
+}
+
+/// Live-like stub: enter throws Study Now unless [reviewing] is already set.
+class _EnterGateBridge implements AnkiReviewBridge {
+  _EnterGateBridge()
+    : card = AnkiCurrentCard(
+        cardId: 9001,
+        question: '<div>Name the vault&#39;s only study verb.</div>',
+        answer:
+            '<div>Name the vault&#39;s only study verb.</div>'
+            '<hr><div>Answering the card.</div>',
+        deckName: reliquarySmokeDeckName,
+        modelName: 'Basic',
+        fieldOrder: 0,
+        fields: const <String, AnkiField>{
+          'Front': AnkiField(
+            value: "Name the vault's only study verb.",
+            order: 0,
+          ),
+          'Back': AnkiField(value: 'Answering the card.', order: 1),
+        },
+        buttons: const <int>[1, 2, 3, 4],
+      );
+
+  final AnkiCurrentCard card;
+  bool reviewing = false;
+  int guiDeckReviewCalls = 0;
+  final List<String> actions = <String>[];
+
+  @override
+  int dueRemaining = 1;
+
+  @override
+  int cachedOverdueEstimate = 0;
+
+  @override
+  Future<bool> startDeckReview(String name) async {
+    guiDeckReviewCalls++;
+    actions.add('guiDeckReview');
+    if (reviewing) return true;
+    throw AnkiConnectException(
+      reviewNotActiveStudyNow(reliquarySmokeDeckName),
+      action: 'guiCurrentCard',
+    );
+  }
+
+  @override
+  Future<AnkiCurrentCard?> attachIfThrowawayReview() async {
+    actions.add('attachIfThrowawayReview');
+    if (!reviewing) return null;
+    return card;
+  }
+
+  @override
+  Future<AnkiCurrentCard?> currentCard() async {
+    actions.add('guiCurrentCard');
+    return reviewing ? card : null;
+  }
+
+  @override
+  Future<bool> showQuestion() async {
+    actions.add('guiShowQuestion');
+    return reviewing;
+  }
+
+  @override
+  Future<bool> showAnswer() async {
+    actions.add('guiShowAnswer');
+    return reviewing;
+  }
+
+  @override
+  Future<bool> answerCard(int ease, {int? expectedCardId}) async => false;
+
+  @override
+  Future<bool> undo({int? expectedCardId}) async => false;
+
+  @override
+  Future<bool> isReviewActive() async => reviewing;
+
+  @override
+  Future<bool> isShowingCard(int cardId) async =>
+      reviewing && card.cardId == cardId;
+
+  @override
+  Future<bool> startCardTimer() async {
+    actions.add('guiStartCardTimer');
+    return reviewing;
+  }
+
+  @override
+  Future<void> close() async {}
 }

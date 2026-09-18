@@ -54,6 +54,11 @@ class ReviewController extends ChangeNotifier {
   static const statusAnkiUndoFailed = 'Anki undo failed';
   static const statusDeckNotInReview = 'Deck not in review';
 
+  /// Enter landed on Anki overview. Operator: Study Now, then Space.
+  /// See `out/p1-enter-review-gate.md`.
+  static String statusStudyNow([String deck = reliquarySmokeDeckName]) =>
+      reviewNotActiveStudyNow(deck);
+
   /// Live AnkiConnect `guiUndo` is `mw.undo()` only — no reviewer redraw.
   /// See `out/p0-undo-paper-gate.md`.
   static const statusSchedulerUndoOnly =
@@ -62,11 +67,17 @@ class ReviewController extends ChangeNotifier {
   /// Alias of [statusSchedulerUndoOnly].
   static const statusUndoDidNotRestorePaper = statusSchedulerUndoOnly;
 
+  static bool isReviewNotActiveStatus(String? s) {
+    if (s == null) return false;
+    return s == statusReviewNotActive ||
+        s.startsWith('$statusReviewNotActive —');
+  }
+
   bool get hasCard => _card != null;
 
   bool get _statusHidesCard =>
       _status == statusAnkiBusy ||
-      _status == statusReviewNotActive ||
+      isReviewNotActiveStatus(_status) ||
       _status == statusAnkiUndoFailed ||
       _status == statusDeckNotInReview ||
       _status == statusSchedulerUndoOnly ||
@@ -138,13 +149,16 @@ class ReviewController extends ChangeNotifier {
     if (e is AnkiQueueMismatchException || isAnkiQueueMismatch(e.message)) {
       return e.message;
     }
-    if (e.message.contains('Review not active')) return statusReviewNotActive;
+    if (e.message.contains('Review not active')) {
+      if (e.message.contains('Study Now')) return e.message;
+      return statusStudyNow(deckName);
+    }
     if (e.message.contains('timed out')) return statusAnkiBusy;
     return e.message;
   }
 
   bool get _needsHandshake =>
-      _status == statusReviewNotActive ||
+      isReviewNotActiveStatus(_status) ||
       (_status != null && isAnkiQueueMismatch(_status!));
 
   /// Start a new sortie from the Map picker. Clears undo; does not fetch.
@@ -202,7 +216,7 @@ class ReviewController extends ChangeNotifier {
       await _loadQuestion(requireReview: true);
       _started = _card != null;
       if (!_started && (_status == null || _status == 'No cards remaining')) {
-        _status = statusReviewNotActive;
+        _status = statusStudyNow(deckName);
       }
     } on AnkiConnectException catch (e) {
       _started = false;
@@ -231,6 +245,7 @@ class ReviewController extends ChangeNotifier {
   }
 
   /// Operator-triggered re-enter of Reliquary::_smoke review. Not a spam loop.
+  /// Attach-only if Anki is already reviewing; one enter only if it is not.
   Future<void> retryHandshake() async {
     final alreadyBusy = _busy;
     if (!alreadyBusy) {
@@ -239,6 +254,15 @@ class ReviewController extends ChangeNotifier {
       notifyListeners();
     }
     try {
+      final attached = await bridge.attachIfThrowawayReview();
+      if (attached != null) {
+        await _loadQuestion(requireReview: true);
+        _started = _card != null;
+        if (!_started) {
+          _status = statusStudyNow(deckName);
+        }
+        return;
+      }
       final ok = await bridge.startDeckReview(deckName);
       if (!ok) {
         _card = null;
@@ -249,7 +273,7 @@ class ReviewController extends ChangeNotifier {
       await _loadQuestion(requireReview: true);
       _started = _card != null;
       if (!_started) {
-        _status = statusReviewNotActive;
+        _status = statusStudyNow(deckName);
       }
     } on AnkiConnectException catch (e) {
       _started = false;
@@ -444,7 +468,7 @@ class ReviewController extends ChangeNotifier {
       _answerVisible = false;
       if (_card == null) {
         if (requireReview) {
-          _status = statusReviewNotActive;
+          _status = statusStudyNow(deckName);
           return;
         }
         session.finalizeVaultIfNeeded();

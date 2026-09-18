@@ -42,6 +42,7 @@ flutter run -d windows
 - Windows FakeAnki window runs
 - Live attach after Study Now: forward ratings sync
 - Ctrl+Z: scheduler undo only — paper not restored (P0). Gate: `out/p0-undo-paper-gate.md`.
+- Live enter from deck list: Review not active — Study Now on Reliquary::_smoke (P1). Gate: `out/p1-enter-review-gate.md`.
 
 ## Do not
 

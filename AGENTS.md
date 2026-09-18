@@ -47,7 +47,7 @@ Later `grok` sessions must not re-open these decisions. Brief: `CHIEF_RELIQUARY_
 - CI uses mocked HTTP (`dart test` in this package). Live smoke waits on Deck for the throwaway name/URL (`out/g1-smoke-notes.md`).
 
 ## Controls (desktop, G2 shell)
-- Space/Enter show answer; 1–4 Again/Hard/Good/Easy (Miss/Glance/Strike/Crit); Esc pause (timer frozen, card hidden); Ctrl+Z undoes scheduler + combat/lore. Live paper is gated (`scheduler undo only — paper not restored`) until Anki redraw exists; FakeAnki still restores paper. See `out/p0-undo-paper-gate.md`.
+- Space/Enter show answer; 1–4 Again/Hard/Good/Easy (Miss/Glance/Strike/Crit); Esc pause (timer frozen, card hidden); Ctrl+Z undoes scheduler + combat/lore. Live paper is gated (`scheduler undo only — paper not restored`) until Anki redraw exists; FakeAnki still restores paper. See `out/p0-undo-paper-gate.md`. Live enter from the deck list is gated (`Review not active — Study Now on Reliquary::_smoke`) until AnkiConnect ships startTimebox+QTimer; one `guiDeckReview` per enter, never a loop. See `out/p1-enter-review-gate.md`.
 - AnkiConnect is behind `AnkiReviewBridge`. Widget tests and `flutter run` use `FakeAnkiBridge` (deck name `Reliquary::_smoke`). Do not call live `gui*` while Desktop Anki is blocked.
 
 ## Visual

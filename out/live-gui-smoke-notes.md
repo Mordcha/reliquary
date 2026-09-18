@@ -13,9 +13,9 @@ If `guiReviewActive` and `guiCurrentCard.deckName == ANKI_THROW_DECK`:
 
 ## 2. guiDeckReview only when not in review
 
-Call `guiDeckReview(Reliquary::_smoke)` **once**, then poll (`guiShowQuestion` → `guiReviewActive` → `guiCurrentCard`, 400ms then 800ms).
+Call `guiDeckReview(Reliquary::_smoke)` **once**, then poll (`guiShowQuestion` → `guiReviewActive` → `guiCurrentCard`, 400ms then 800ms then 1600ms). Never a second `guiDeckReview` inside that enter.
 
-If it lands on overview, **do not** call `guiDeckReview` again (that fights Study Now). HUD: **Review not active**. Space attaches (peek only; `guiDeckReview` only if still not in review).
+If it lands on overview, **do not** call `guiDeckReview` again (that fights Study Now). HUD: **Review not active — Study Now on Reliquary::_smoke**. Space attaches if already reviewing; **one** enter only if still not. Gate: `out/p1-enter-review-gate.md`.
 
 ## 3. Undo paper
 

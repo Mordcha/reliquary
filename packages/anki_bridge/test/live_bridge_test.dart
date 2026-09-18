@@ -162,6 +162,23 @@ void main() {
       expect(mock.actions, isNot(contains('guiDeckBrowser')));
     });
 
+    test('live settle polls are 400 then 800 then 1600ms', () {
+      expect(liveReviewRetries, [
+        const Duration(milliseconds: 400),
+        const Duration(milliseconds: 800),
+        const Duration(milliseconds: 1600),
+      ]);
+      final client = AnkiConnectClient(endpoint: 'http://127.0.0.1:1');
+      addTearDown(client.close);
+      expect(
+        LiveAnkiReviewBridge(
+          throwawayDeck: 'Reliquary::_smoke',
+          client: client,
+        ).reviewRetries,
+        liveReviewRetries,
+      );
+    });
+
     test('failed enter does not call guiDeckReview again', () async {
       final mock = MockAnkiConnect(
         script: g1Script(deckName: 'Reliquary::_smoke')
@@ -175,7 +192,7 @@ void main() {
       final live = LiveAnkiReviewBridge(
         throwawayDeck: 'Reliquary::_smoke',
         client: client,
-        reviewRetries: const [Duration.zero, Duration.zero],
+        reviewRetries: const [Duration.zero, Duration.zero, Duration.zero],
       );
       await expectLater(
         live.startDeckReview('Reliquary::_smoke'),
@@ -183,11 +200,16 @@ void main() {
           isA<AnkiConnectException>().having(
             (e) => e.message,
             'message',
-            contains('Review not active'),
+            'Review not active — Study Now on Reliquary::_smoke',
           ),
         ),
       );
       expect(mock.actions.where((a) => a == 'guiDeckReview'), hasLength(1));
+      expect(
+        mock.actions.where((a) => a == 'guiShowQuestion'),
+        hasLength(3),
+        reason: 'three settle polls, still one guiDeckReview',
+      );
     });
 
     test('stale other-deck card is not an attach', () async {

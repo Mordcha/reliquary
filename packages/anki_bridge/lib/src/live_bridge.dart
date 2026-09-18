@@ -55,15 +55,22 @@ class ReliquaryAnkiLaunch {
   }
 }
 
-/// Backoff after [guiDeckReview] while Qt leaves deck overview / Study Now.
+/// Backoff after a **single** [guiDeckReview] while Qt leaves overview.
+/// Never a second [guiDeckReview] — that kicks a reviewing Anki back
+/// to overview. Known AnkiConnect race; see `out/p1-enter-review-gate.md`.
 const liveReviewRetries = <Duration>[
   Duration(milliseconds: 400),
   Duration(milliseconds: 800),
+  Duration(milliseconds: 1600),
 ];
 
 /// Pause after [guiDeckReview] so Qt can enter the reviewer before
 /// [guiShowQuestion]. Needed when Anki is still on deck overview / Study Now.
 const liveReviewSettle = Duration(milliseconds: 400);
+
+/// HUD / exception when the single enter lands on overview.
+String reviewNotActiveStudyNow([String deck = reliquarySmokeDeckName]) =>
+    'Review not active — Study Now on $deck';
 
 /// AnkiConnect-backed reviewer. Construct only with a throwaway deck
 /// (`ANKI_THROW_DECK`). Never against the 150k collection. Default
@@ -121,11 +128,13 @@ class LiveAnkiReviewBridge implements AnkiReviewBridge {
     if (await attachIfThrowawayReview() != null) {
       return true;
     }
+    // Exactly one guiDeckReview per enter. Never loop — a second call
+    // while Anki is reviewing kicks it back to overview.
     final started = await client.guiDeckReview(throwawayDeck);
     if (!started) return false;
     if (await _pollUntilActive() != null) return true;
     throw AnkiConnectException(
-      'Review not active. Anki is on the deck overview, not a reviewer card.',
+      reviewNotActiveStudyNow(throwawayDeck),
       action: 'guiCurrentCard',
     );
   }

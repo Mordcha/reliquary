@@ -51,6 +51,21 @@ void main() {
       ]);
     });
 
+    test('failAnswerWith throws without rating', () async {
+      final fake = FakeAnkiBridge.sample(count: 1);
+      await fake.startDeckReview(reliquarySmokeDeckName);
+      fake.failAnswerWith = AnkiBusyException(
+        action: 'guiAnswerCard',
+        timeout: const Duration(milliseconds: 200),
+      );
+      await expectLater(
+        fake.answerCard(AnkiEase.good),
+        throwsA(isA<AnkiBusyException>()),
+      );
+      expect(fake.ratings, isEmpty);
+      expect(fake.index, 0);
+    });
+
     test('answerCard rejects ease outside 1–4', () async {
       final fake = FakeAnkiBridge.sample(count: 1);
       await fake.startDeckReview(reliquarySmokeDeckName);

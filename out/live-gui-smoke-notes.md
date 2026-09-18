@@ -30,7 +30,7 @@ After `guiUndo == true`: restore CombatSnapshot, then `guiShowQuestion` + `guiCu
 ## 4. Still in place
 
 - Rate only if Anki `cardId` matches Reliquary's paper. InvalidInput / not at top of queue: show that text, no retry-spam.
-- Anki HTTP on a worker isolate; wall-clock abort → **Anki busy**.
+- Anki HTTP on a worker isolate; wall-clock abort → HUD **Anki busy**; `_busy` cleared. Notes: `out/p2-isolate-hang.md`.
 - Space on question = reveal; Space on answer = Good.
 
 ## Tests

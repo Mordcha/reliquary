@@ -1,4 +1,5 @@
 import 'current_card.dart';
+import 'exceptions.dart';
 import 'review_bridge.dart';
 
 /// Throwaway deck name for G1/G2 smoke when Desktop Anki returns.
@@ -136,6 +137,10 @@ class FakeAnkiBridge implements AnkiReviewBridge {
   /// When true, [undo] returns false and does not roll back the fake queue.
   bool undoReturnsFalse = false;
 
+  /// Test hook: throw instead of committing [answerCard]. Client tests
+  /// inject [AnkiBusyException] without a live AnkiConnect hang.
+  AnkiConnectException? failAnswerWith;
+
   /// Default true: [undo] rolls the fake queue back to the undone card.
   /// Set false to match live AnkiConnect (`mw.undo()` greys the current
   /// card and does not redraw the previous one).
@@ -195,6 +200,10 @@ class FakeAnkiBridge implements AnkiReviewBridge {
       throw ArgumentError.value(ease, 'ease', 'Anki ease must be 1–4');
     }
     actions.add('guiAnswerCard');
+    final fail = failAnswerWith;
+    if (fail != null) {
+      throw fail;
+    }
     if (!hasCard) return false;
     if (expectedCardId != null && currentFake!.cardId != expectedCardId) {
       return false;

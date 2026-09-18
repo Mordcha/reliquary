@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:reliquary_anki_bridge/anki_bridge.dart';
+import 'package:reliquary_client/review/review_controller.dart';
 
 import 'support/pump_review.dart';
 
@@ -170,6 +171,40 @@ void main() {
       findsOneWidget,
     );
     expect(c.status, isNull);
+  });
+
+  testWidgets('AnkiBusyException on rate shows Anki busy and keys still work', (
+    tester,
+  ) async {
+    final bridge = FakeAnkiBridge.sample(count: 3);
+    final c = await pumpReview(tester, bridge: bridge);
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.space);
+    await tester.pump();
+    await tester.pump();
+    expect(c.answerVisible, isTrue);
+
+    bridge.failAnswerWith = AnkiBusyException(
+      action: 'guiAnswerCard',
+      timeout: const Duration(milliseconds: 200),
+    );
+    await tester.sendKeyEvent(LogicalKeyboardKey.digit3);
+    await tester.pump();
+    await tester.pump();
+    expect(c.status, ReviewController.statusAnkiBusy);
+    expect(c.busy, isFalse);
+    expect(find.text('Anki busy'), findsOneWidget);
+    expect(bridge.ratings, isEmpty);
+
+    bridge.failAnswerWith = null;
+    await tester.sendKeyEvent(LogicalKeyboardKey.digit3);
+    await tester.pump();
+    await tester.pump();
+    expect(bridge.ratings, [3]);
+    expect(c.status, isNull);
+    expect(c.busy, isFalse);
+    expect(c.card!.cardId, 9002);
+    expect(find.text('Anki busy'), findsNothing);
   });
 
   testWidgets(

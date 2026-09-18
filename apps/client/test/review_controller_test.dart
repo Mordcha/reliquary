@@ -270,6 +270,63 @@ void main() {
     expect(bridge.ratings, [3, 3], reason: 'busy blocks a double-rate');
   });
 
+  test(
+    'AnkiBusyException on rate is HUD Anki busy and not stuck busy',
+    () async {
+      final bridge = FakeAnkiBridge.sample(count: 3);
+      final c = ReviewController(bridge: bridge);
+      await c.start();
+      await c.showAnswer();
+      expect(c.combo, 0);
+      bridge.failAnswerWith = AnkiBusyException(
+        action: 'guiAnswerCard',
+        timeout: const Duration(milliseconds: 200),
+      );
+      await c.rate(Ease.good);
+      expect(c.status, ReviewController.statusAnkiBusy);
+      expect(c.status, 'Anki busy');
+      expect(c.busy, isFalse);
+      expect(c.displayedHtml, isEmpty);
+      expect(c.canRate, isTrue, reason: '_busy cleared in finally');
+      expect(bridge.ratings, isEmpty);
+      expect(c.combo, 0, reason: 'CombatSnapshot restored on Anki busy');
+      expect(c.card!.cardId, 9001);
+
+      bridge.failAnswerWith = null;
+      await c.rate(Ease.good);
+      expect(c.status, isNull);
+      expect(c.busy, isFalse);
+      expect(bridge.ratings, [3]);
+      expect(c.combo, 1);
+      expect(c.card!.cardId, 9002);
+    },
+  );
+
+  test(
+    'not at top of queue on rate is HUD text, no retry-spam, not stuck',
+    () async {
+      final bridge = FakeAnkiBridge.sample(count: 3);
+      final c = ReviewController(bridge: bridge);
+      await c.start();
+      await c.showAnswer();
+      bridge.failAnswerWith = AnkiQueueMismatchException(
+        'InvalidInput: not at top of queue',
+        action: 'guiAnswerCard',
+      );
+      await c.rate(Ease.good);
+      expect(c.status, contains('not at top of queue'));
+      expect(c.busy, isFalse);
+      expect(c.displayedHtml, isEmpty);
+      expect(bridge.ratings, isEmpty);
+      expect(c.combo, 0);
+      expect(
+        bridge.actions.where((a) => a == 'guiAnswerCard'),
+        hasLength(1),
+        reason: 'do not retry-spam while Anki may have a modal',
+      );
+    },
+  );
+
   test('does not construct a live AnkiConnect client', () {
     final bridge = FakeAnkiBridge.sample(count: 1);
     final c = ReviewController(bridge: bridge);

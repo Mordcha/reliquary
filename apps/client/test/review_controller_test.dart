@@ -51,6 +51,7 @@ void main() {
       expect(bridge.ratings, hasLength(19));
       expect(c.card!.cardId, 9119);
       expect(c.answerVisible, isFalse);
+      expect(c.status, isNull);
     },
   );
 
@@ -68,6 +69,7 @@ void main() {
     expect(c.answerVisible, isFalse);
     expect(c.displayedHtml, contains("only study verb"));
     expect(c.combo, 0);
+    expect(c.status, isNull);
     expect(bridge.actions, contains('guiShowQuestion'));
     expect(bridge.actions.last, 'guiStartCardTimer');
   });
@@ -86,11 +88,39 @@ void main() {
       bridge.suppressCurrentCard = true;
       await c.undoLast();
       expect(c.combo, 0);
-      expect(c.status, ReviewController.statusUndoDidNotRestorePaper);
+      expect(c.status, ReviewController.statusSchedulerUndoOnly);
+      expect(c.status, 'scheduler undo only — paper not restored');
       expect(c.displayedHtml, isEmpty);
+      expect(c.card, isNull);
       expect(bridge.actions, isNot(contains('guiDeckReview')));
     },
   );
+
+  test('scheduler undo without paper restore clears post-Good card', () async {
+    final bridge = FakeAnkiBridge.sample(count: 3);
+    bridge.undoRestoresPaper = false;
+    final c = ReviewController(bridge: bridge);
+    await c.start();
+    await c.showAnswer();
+    await c.rate(Ease.good);
+    expect(c.card!.cardId, 9002);
+    expect(c.combo, 1);
+    expect(c.displayedHtml, contains('due card'));
+    bridge.actions.clear();
+    await c.undoLast();
+    expect(c.combo, 0, reason: 'CombatSnapshot still restores');
+    expect(
+      bridge.ratings,
+      isEmpty,
+      reason: 'FakeAnki scheduler undo still runs',
+    );
+    expect(c.status, ReviewController.statusSchedulerUndoOnly);
+    expect(c.status, 'scheduler undo only — paper not restored');
+    expect(c.displayedHtml, isEmpty);
+    expect(c.card, isNull);
+    expect(c.hasCard, isFalse);
+    expect(bridge.actions, isNot(contains('guiDeckReview')));
+  });
 
   test('normal timeout shows answer and does not auto-rate', () async {
     final bridge = FakeAnkiBridge.sample(count: 2);

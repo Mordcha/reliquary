@@ -53,7 +53,14 @@ class ReviewController extends ChangeNotifier {
   static const statusReviewNotActive = 'Review not active';
   static const statusAnkiUndoFailed = 'Anki undo failed';
   static const statusDeckNotInReview = 'Deck not in review';
-  static const statusUndoDidNotRestorePaper = 'undo did not restore paper';
+
+  /// Live AnkiConnect `guiUndo` is `mw.undo()` only — no reviewer redraw.
+  /// See `out/p0-undo-paper-gate.md`.
+  static const statusSchedulerUndoOnly =
+      'scheduler undo only — paper not restored';
+
+  /// Alias of [statusSchedulerUndoOnly].
+  static const statusUndoDidNotRestorePaper = statusSchedulerUndoOnly;
 
   bool get hasCard => _card != null;
 
@@ -62,7 +69,7 @@ class ReviewController extends ChangeNotifier {
       _status == statusReviewNotActive ||
       _status == statusAnkiUndoFailed ||
       _status == statusDeckNotInReview ||
-      _status == statusUndoDidNotRestorePaper ||
+      _status == statusSchedulerUndoOnly ||
       (_status != null && isAnkiQueueMismatch(_status!));
 
   bool get canShowAnswer =>
@@ -354,8 +361,9 @@ class ReviewController extends ChangeNotifier {
         card = await bridge.attachIfThrowawayReview();
       }
       if (card == null || card.cardId == postGoodId) {
-        _card = card;
-        _status = statusUndoDidNotRestorePaper;
+        // Live Anki greys the post-Good card; do not keep showing it as undone.
+        _card = null;
+        _status = statusSchedulerUndoOnly;
         return;
       }
       _card = card;

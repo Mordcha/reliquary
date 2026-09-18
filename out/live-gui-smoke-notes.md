@@ -19,11 +19,13 @@ If it lands on overview, **do not** call `guiDeckReview` again (that fights Stud
 
 ## 3. Undo paper
 
+Gated. See **`out/p0-undo-paper-gate.md`**. AnkiConnect `guiUndo` is `mw.undo()` only — no reviewer redraw.
+
 After `guiUndo == true`: restore CombatSnapshot, then `guiShowQuestion` + `guiCurrentCard`.
 
-- If that card is the undone card (different cardId from the post-Good paper), draw it.
+- If that card is the undone card (different cardId from the post-Good paper), draw it (FakeAnki default).
 - If Anki greys / card null / still the post-Good cardId: **attach only** (no `guiDeckReview`).
-- If still no undone card: HUD **undo did not restore paper** (do not keep showing the post-Good card).
+- If still no undone card: HUD **scheduler undo only — paper not restored** (do not keep showing the post-Good card).
 
 ## 4. Still in place
 

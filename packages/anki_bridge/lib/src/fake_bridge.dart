@@ -136,6 +136,11 @@ class FakeAnkiBridge implements AnkiReviewBridge {
   /// When true, [undo] returns false and does not roll back the fake queue.
   bool undoReturnsFalse = false;
 
+  /// Default true: [undo] rolls the fake queue back to the undone card.
+  /// Set false to match live AnkiConnect (`mw.undo()` greys the current
+  /// card and does not redraw the previous one).
+  bool undoRestoresPaper = true;
+
   /// Stub overdue count for Siege HP. Frozen; never a live search.
   @override
   int cachedOverdueEstimate = 0;
@@ -207,10 +212,14 @@ class FakeAnkiBridge implements AnkiReviewBridge {
     if (undoReturnsFalse) return false;
     if (ratings.isEmpty) return false;
     ratings.removeLast();
+    _dueRemaining += 1;
+    if (!undoRestoresPaper) {
+      // Scheduler undo only — leave the post-Good card as current.
+      return true;
+    }
     index -= 1;
     if (index < 0) index = 0;
     showingAnswer = false;
-    _dueRemaining += 1;
     return true;
   }
 

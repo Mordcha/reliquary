@@ -41,7 +41,7 @@ flutter run -d windows
 - G1 AnkiConnect smoke PASS
 - Windows FakeAnki window runs
 - Live attach after Study Now: forward ratings sync
-- Ctrl+Z: scheduler undo only — paper not restored (P0)
+- Ctrl+Z: scheduler undo only — paper not restored (P0). Gate: `out/p0-undo-paper-gate.md`.
 
 ## Do not
 

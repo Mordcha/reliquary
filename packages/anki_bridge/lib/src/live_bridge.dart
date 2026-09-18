@@ -217,6 +217,9 @@ class LiveAnkiReviewBridge implements AnkiReviewBridge {
     }
   }
 
+  /// AnkiConnect `guiUndo` is `self.window().undo(); return True` (`mw.undo()`).
+  /// It does not `nextCard` or force-redraw the undone card. Reliquary must
+  /// not invent a redraw (`guiDeckReview` while reviewing is forbidden).
   @override
   Future<bool> undo({int? expectedCardId}) async {
     try {

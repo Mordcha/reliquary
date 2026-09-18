@@ -169,5 +169,38 @@ void main() {
       find.textContaining("Name the vault's only study verb."),
       findsOneWidget,
     );
+    expect(c.status, isNull);
   });
+
+  testWidgets(
+    'live-like undo shows scheduler-only status, not post-Good paper',
+    (tester) async {
+      final bridge = FakeAnkiBridge.sample(count: 3);
+      bridge.undoRestoresPaper = false;
+      final c = await pumpReview(tester, bridge: bridge);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.space);
+      await tester.pump();
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.digit3);
+      await tester.pump();
+      await tester.pump();
+      expect(c.session.combo, 1);
+      expect(c.card!.cardId, 9002);
+      expect(find.textContaining('due card'), findsOneWidget);
+
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.control);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyZ);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.control);
+      await tester.pump();
+      await tester.pump();
+      expect(c.session.combo, 0);
+      expect(
+        find.text('scheduler undo only — paper not restored'),
+        findsOneWidget,
+      );
+      expect(find.textContaining('due card'), findsNothing);
+      expect(c.card, isNull);
+    },
+  );
 }

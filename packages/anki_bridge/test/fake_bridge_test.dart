@@ -70,6 +70,22 @@ void main() {
       expect(await fake.currentCard(), isNull);
     });
 
+    test('undoRestoresPaper false leaves post-Good card as current', () async {
+      final fake = FakeAnkiBridge.sample(count: 3);
+      fake.undoRestoresPaper = false;
+      await fake.startDeckReview(reliquarySmokeDeckName);
+      await fake.showAnswer();
+      expect(await fake.answerCard(AnkiEase.good), isTrue);
+      expect(fake.index, 1);
+      expect(await fake.currentCard(), isNotNull);
+      expect((await fake.currentCard())!.cardId, 9002);
+
+      expect(await fake.undo(), isTrue);
+      expect(fake.ratings, isEmpty);
+      expect(fake.index, 1, reason: 'live-like: paper stays on post-Good card');
+      expect((await fake.currentCard())!.cardId, 9002);
+    });
+
     test('does not expose a live endpoint', () {
       final fake = FakeAnkiBridge.sample(count: 1);
       expect(fake, isA<AnkiReviewBridge>());

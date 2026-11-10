@@ -1,0 +1,14 @@
+name: reliquary_game_js
+description: JS-facing API over Reliquary combat rules. Compiled with dart compile js.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ">=3.13.3 <4.0.0"
+
+dependencies:
+  reliquary_game:
+    path: ../game
+
+dev_dependencies:
+  test: ^1.25.8

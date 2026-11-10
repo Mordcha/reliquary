@@ -1,0 +1,375 @@
+/* Locked palette v1. Vault-gold on charcoal. Card text stays on card paper. */
+:root {
+  --void: #0b0c0e;
+  --charcoal: #16181d;
+  --slate: #2a2e36;
+  --ash: #c8c2b4;
+  --gold: #c4a35a;
+  --gold-dim: #7a6430;
+  --oxblood: #8b2e2e;
+  --danger: #d3542c;
+  --paper: #e7e1d3;
+  --ink: #0b0c0e;
+  color-scheme: dark;
+}
+
+body.reliquary-standalone {
+  margin: 0;
+  background: var(--void);
+  color: var(--ash);
+  font-family: "Segoe UI", "Liberation Sans", sans-serif;
+}
+
+#reliquary-root {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 188px minmax(0, 1fr) 188px;
+  grid-template-rows: 52px minmax(0, 1fr) auto;
+  grid-template-areas:
+    "top top top"
+    "left card right"
+    "bottom bottom bottom";
+  height: 100vh;
+  background: var(--void);
+  color: var(--ash);
+  font-family: "Segoe UI", "Liberation Sans", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+#reliquary-root.asleep {
+  display: none;
+}
+
+#reliquary-root * {
+  box-sizing: border-box;
+}
+
+.top,
+.side,
+.bottom,
+.settings {
+  background: var(--charcoal);
+  color: var(--ash);
+  border: 1px solid var(--gold-dim);
+}
+
+.top {
+  grid-area: top;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 16px;
+  border-color: var(--gold);
+  overflow: hidden;
+}
+
+.side-left { grid-area: left; }
+.side-right { grid-area: right; }
+
+.side {
+  margin: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.sacred {
+  grid-area: card;
+  margin: 8px 0;
+  background: var(--paper);
+  color: var(--ink);
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+}
+
+#anki-card {
+  height: 100%;
+  padding: 16px;
+  color: var(--ink);
+  background: transparent;
+}
+
+.bottom {
+  grid-area: bottom;
+  margin: 0 8px 8px;
+  padding: 8px;
+  border-color: var(--gold);
+}
+
+.stat {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.stat .label,
+.side-kicker,
+.side-caption {
+  color: var(--gold-dim);
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  font-weight: 600;
+}
+
+.stat .value,
+.hp-readout,
+#hud-shards,
+#hud-wallet {
+  color: var(--ash);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pips {
+  color: var(--ash);
+  letter-spacing: 1px;
+  font-size: 12px;
+}
+
+.timer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.timer-readout[data-danger="true"] {
+  color: var(--danger);
+}
+
+.timer-readout {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.mark {
+  flex: 1;
+  min-height: 72px;
+  border: 1px solid var(--gold-dim);
+  margin: 8px 0;
+  position: relative;
+}
+
+.mark-player::before,
+.mark-enemy::before {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border: 1px solid var(--gold);
+}
+
+.mark-player::after {
+  content: "";
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  left: 28px;
+  top: 22px;
+}
+
+.mark-enemy::after {
+  content: "";
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--gold);
+  transform: rotate(45deg);
+  left: 50%;
+  top: 40%;
+  margin-left: -18px;
+}
+
+.side-foot {
+  color: var(--ash);
+  font-size: 12px;
+}
+
+.side-foot.is-wiped {
+  color: var(--danger);
+}
+
+.enemy-hp {
+  margin-top: auto;
+  padding: 8px;
+  border: 1px solid var(--oxblood);
+  background: rgba(139, 46, 46, 0.28);
+  color: var(--paper);
+}
+
+.enemy-hp-readout {
+  font-size: 11px;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+.enemy-track {
+  margin-top: 8px;
+  height: 8px;
+  background: rgba(139, 46, 46, 0.35);
+}
+
+.enemy-fill {
+  height: 100%;
+  background: var(--oxblood);
+}
+
+#rate-bar {
+  display: flex;
+  gap: 8px;
+}
+
+#rate-bar button {
+  flex: 1;
+  min-height: 64px;
+  background: var(--charcoal);
+  color: var(--ash);
+  border: 1px solid var(--gold);
+  font: inherit;
+  font-size: 16px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+#rate-bar button:focus-visible,
+.settings button:focus-visible,
+.settings input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+#leech-badge {
+  color: var(--paper);
+  background: var(--charcoal);
+  border: 1px solid var(--gold);
+  font-size: 11px;
+  letter-spacing: 1.4px;
+  padding: 2px 6px;
+}
+
+#type-in-slot {
+  margin-bottom: 8px;
+  color: var(--ash);
+}
+
+#type-in-slot label,
+#charged-shot {
+  display: block;
+  font-size: 12px;
+  color: var(--ash);
+}
+
+#reliquary-typeans {
+  margin-top: 4px;
+  width: 100%;
+  max-width: 280px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--gold-dim);
+  padding: 6px 8px;
+  font: inherit;
+}
+
+.pause-curtain {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background: var(--charcoal);
+  color: var(--ash);
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 2px;
+  z-index: 2;
+}
+
+#reliquary-root.is-paused .pause-curtain {
+  display: flex;
+}
+
+#reliquary-root.is-paused #anki-card {
+  visibility: hidden;
+}
+
+.settings {
+  display: none;
+  margin-top: 8px;
+  padding: 8px;
+}
+
+#reliquary-root.is-settings .settings {
+  display: block;
+}
+
+.settings label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  margin: 4px 0;
+  color: var(--ash);
+}
+
+.settings input[type="number"],
+.settings input[type="text"] {
+  width: 88px;
+  background: var(--void);
+  color: var(--ash);
+  border: 1px solid var(--gold-dim);
+  font: inherit;
+}
+
+#hud-error {
+  min-height: 1.2em;
+  color: var(--danger);
+  font-size: 12px;
+}
+
+.gear {
+  margin-top: 8px;
+  background: var(--charcoal);
+  color: var(--ash);
+  border: 1px solid var(--gold-dim);
+  font: inherit;
+  font-size: 12px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+body.reliquary-embedded #reliquary-root {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  height: 100%;
+}
+
+body.reliquary-embedded #reliquary-root .chrome {
+  pointer-events: auto;
+}
+
+body.reliquary-embedded #reliquary-root .sacred {
+  pointer-events: none;
+  background: transparent;
+  border: none;
+}
+
+body.reliquary-embedded #qa {
+  margin: 64px 204px 120px;
+}
+
+#reliquary-root.is-reduce-motion .mark::before,
+#reliquary-root.is-reduce-motion .mark::after,
+#reliquary-root.is-reduce-motion .enemy-fill {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #reliquary-root .mark::before,
+  #reliquary-root .mark::after,
+  #reliquary-root .enemy-fill {
+    transition: none;
+  }
+}

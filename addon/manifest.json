@@ -1,0 +1,9 @@
+{
+  "name": "Reliquary",
+  "package": "reliquary",
+  "author": "Reliquary",
+  "version": "0.2.0",
+  "homepage": "https://github.com/Mordcha/reliquary",
+  "conflicts": [],
+  "mod": 0
+}
